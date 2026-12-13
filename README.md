@@ -206,7 +206,7 @@ Users should not rely on Aanchal as their only source of emergency assistance.
 
 ## Project Links
 
-- **Live Demo:** Add your deployed Vercel URL here.
+- **Live Demo:**https://aanchal-safety-agent-kokb.vercel.app/
 - **GitHub Repository:** https://github.com/Raginipatel17/Aanchal-safety-agent
 
 ---
