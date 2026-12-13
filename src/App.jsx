@@ -4,9 +4,9 @@ import Trustedcontacts from './components/TrustedContact'
 import VoiceAssistant from "./components/VoiceAssistant";
 export default function App() {
   return (
-    <div className="mx-5 my-5">
+    <div >
       <Header />
-      <VoiceAssistant/>
+      <VoiceAssistant />
      <Trustedcontacts/>
     </div>
   )
