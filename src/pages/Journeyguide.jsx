@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import JourneyMap from "../Components/JourneyMap";
 import VoiceAssistant from "../Components/VoiceAssistant";
-import Trustedcontacts from "../components/TrustedContact";
+import Trustedcontacts from "../Components/TrustedContact";
 
 function JourneyGuardian() {
   const [currentLocation, setCurrentLocation] = useState(null);
