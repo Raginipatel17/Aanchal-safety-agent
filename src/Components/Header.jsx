@@ -20,11 +20,11 @@ export function Header() {
                             <img
                                 src={logo}
                                 alt="Aanchal Logo"
-                                className="h-12 sm:h-14 w-auto object-contain"
+                                className="h-18 sm:h-20 w-auto object-contain"
                             />
 
                             <div className="hidden sm:block border-l border-gray-200 pl-3">
-                                <p className="text-sm font-semibold text-gray-800">
+                                <p className="text-md font-bold text-gray-800">
                                     Personal Safety Assistant
                                 </p>
 

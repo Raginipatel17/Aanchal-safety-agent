@@ -9,7 +9,7 @@ import {
     Sparkles
 } from "lucide-react";
 
-function VoiceAssistant() {
+function VoiceAssistant({ currentLocation,onStartJourney, onEndJourney}) {
     const API_BASE_URL =
     import.meta.env.VITE_API_URL || "http://localhost:5000";
   const [text, setText] = useState([]);
@@ -84,7 +84,8 @@ const detectLocalAction = (message) => {
             father: ["father", "dad", "पापा", "पिताजी", "बाबा"],
             husband: ["husband", "पति"],
             wife: ["wife", "पत्नी", "बीवी"],
-            friend: ["friend", "दोस्त", "मित्र"]
+            friend: ["friend", "दोस्त", "मित्र"],
+            relative:["relative"]
         };
 
         const locationRequest =
@@ -240,7 +241,7 @@ const prepareLocationShare = (contactName) => {
             
             const mapLink =
             `https://www.google.com/maps?q=${latitude},${longitude}`;
-            
+
             const message =
             `I need help. Please check my current location: ${mapLink}`;
             
@@ -352,6 +353,45 @@ const startListening = async() => {
         console.log("Recognised speech:", message);
         
         setText((prev) => [...prev, message]);
+        // Detect Journey Guardian commands
+const voiceCommand = normalizeVoiceText(message);
+
+const startJourneyCommands = [
+  "start my journey",
+  "start journey",
+  "begin my journey",
+  "track my location",
+  "meri journey shuru karo",
+  "journey shuru karo"
+];
+
+const stopJourneyCommands = [
+  "stop my journey",
+  "end my journey",
+  "stop tracking",
+  "journey khatam karo",
+  "tracking band karo"
+];
+
+if (startJourneyCommands.some(command => voiceCommand.includes(command))) {
+  onStartJourney?.();
+
+  const answer = "Your Journey Guardian tracking is starting. Please allow location access.";
+
+  setReply(prev => [...prev, answer]);
+  speakResponse(answer);
+  return;
+}
+
+if (stopJourneyCommands.some(command => voiceCommand.includes(command))) {
+  onEndJourney?.();
+
+  const answer = "Your journey tracking has been stopped.";
+
+  setReply(prev => [...prev, answer]);
+  speakResponse(answer);
+  return;
+}
         
         // Check whether the user said the activation phrase
         if (containsActivationPhrase(message)) {
@@ -393,7 +433,8 @@ const startListening = async() => {
                 },
                 body: JSON.stringify({
                     message,
-                    contacts: safeContacts
+                    contacts: safeContacts,
+                    location: currentLocation
             })
         });
         
@@ -518,7 +559,7 @@ console.log(awaitingSafetyCommand);
 
   
 return (
-    <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.8fr)_minmax(300px,1fr)] gap-5 items-start">
+    <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.8fr)_minmax(300px,1fr)] gap-5 items-start p-5">
 
         {/* CHAT SECTION */}
         <section className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden min-h-[550px] h-[700px] flex flex-col">

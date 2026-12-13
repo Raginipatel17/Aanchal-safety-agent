@@ -1,13 +1,26 @@
 // import SosButton  from "./components/SosButton"
+import { useState } from 'react';
 import { Header } from './Components/Header';
-import Trustedcontacts from './components/TrustedContact'
-import VoiceAssistant from "./components/VoiceAssistant";
+import Journeyguide from './pages/Journeyguide';
+import QuickGuide from './pages/QuickGuide';
+
 export default function App() {
+  const [showQuickGuide, setShowQuickGuide] = useState(false);
   return (
     <div >
+     
+        {showQuickGuide ? (
+            <QuickGuide
+                onBack={() => setShowQuickGuide(false)}
+            />
+        ) : (
+            <div>
+                {/* Your existing navbar and page content */}
+            </div>
+        )};
       <Header />
-      <VoiceAssistant />
-     <Trustedcontacts/>
-    </div>
+     <Journeyguide/>
+     
+      </div>
   )
 }

@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+.safe-place-marker {
+    width: 18px;
+    height: 18px;
+    background: #16a34a;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(22, 163, 74, 0.6);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.selected-safe-marker {
+    background: #2563eb;
+    transform: scale(1.5);
+    animation: safePlacePulse 1.2s infinite;
+    z-index: 10;
+}
+
+@keyframes safePlacePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(37, 99, 235, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    }
+}

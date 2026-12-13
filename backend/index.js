@@ -26,6 +26,20 @@ app.post('/chat', async (req, res) => {
         }
 
         const message = req.body.message;
+        const location = req.body.location;
+        const validLocation =
+            location &&
+            Number.isFinite(location.latitude) &&
+            Number.isFinite(location.longitude) &&
+            location.latitude >= -90 &&
+            location.latitude <= 90 &&
+            location.longitude >= -180 &&
+            location.longitude <= 180
+                ? {
+                    latitude: location.latitude,
+                    longitude: location.longitude
+                }
+                : null;
 
         if (typeof message !== "string" || !message.trim()) {
             return res.status(400).json({
@@ -64,6 +78,11 @@ app.post('/chat', async (req, res) => {
             contents: `
                 SAVED TRUSTED CONTACTS:
                 ${JSON.stringify(contacts)}
+
+                USER'S CURRENT LOCATION:
+                ${validLocation
+                    ? `Latitude: ${validLocation.latitude}, Longitude: ${validLocation.longitude}`
+                    : "Location is currently unavailable."}
 
                 USER'S SPOKEN MESSAGE:
                 ${message}
@@ -118,6 +137,15 @@ app.post('/chat', async (req, res) => {
                     - Ask for clarification rather than guessing.
 
                     Return only JSON matching the requested schema.
+
+                    LOCATION AWARENESS:
+                    - You may receive the user's current GPS coordinates.
+                    - If the user asks "Where am I?", explain that you have their coordinates.
+                    - You can share the coordinates in your response if useful.
+                    - Do not invent the user's address, nearby places, roads or safety conditions.
+                    - If coordinates are unavailable, explain that location access is needed.
+                    - You cannot independently search for nearby hospitals, police stations or shops.
+
                 `,
 
                 responseMimeType: "application/json",

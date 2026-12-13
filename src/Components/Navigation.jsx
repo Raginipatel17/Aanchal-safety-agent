@@ -1,59 +1,61 @@
-import { Settings } from "lucide-react"
-import { Waypoints } from "lucide-react"
+
 import { useState } from "react";
 import PersonalSetting from "../pages/PersonalSetting";
+import QuickGuide from "../pages/QuickGuide";
+import { Info, UserCog } from "lucide-react";
+
 export default function Navigation() {
-  const [slider, setSlider] = useState(false);
-  return (
-    <div className="flex gap-5">
-       <button type="button"
-                            className="flex items-center gap-2
-                                       px-3 sm:px-4 py-2.5
-                                       rounded-xl border border-gray-200
-                                       bg-white text-gray-700
-                                       hover:bg-gray-50 hover:border-gray-300
-                                       transition-all duration-200
-                                       focus:outline-none focus:ring-2
-                                       focus:ring-blue-500 focus:ring-offset-2 cursor-pointer"
-                        >
+    const [slider, setSlider] = useState(false);
+    const [showQuickGuide, setShowQuickGuide] = useState(false);
 
-          <Waypoints size={19}
-         strokeWidth={0.8}/>
-         <span className="hidden sm:inline text-sm font-medium">
-                               Guide 
-                            </span>
-          </button>
-       <button
-                            type="button"
-                            onClick={() => setSlider(!slider)}
-                            aria-label="Open personal settings"
-                            aria-expanded={slider}
-                            title="Personal Settings"
-                            className="flex items-center gap-2
-                                       px-3 sm:px-4 py-2.5
-                                       rounded-xl border border-gray-200
-                                       bg-white text-gray-700
-                                       hover:bg-gray-50 hover:border-gray-300
-                                       transition-all duration-200
-                                       focus:outline-none focus:ring-2
-                                       focus:ring-blue-500 focus:ring-offset-2 cursor-pointer"
-                        >
+    return (
+        <div className="flex gap-5">
 
+            {/* Quick Doc Button */}
+            <button
+                type="button"
+                aria-label="Quick help"
+                aria-expanded={showQuickGuide}
+                title="Quick Help Guide"
+                onClick={() => setShowQuickGuide(true)}
+                className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl border border-gray-500 bg-white text-gray-700 hover:bg-gray-50 cursor-pointer"
+            >
+                <Info />
+                <span className="hidden sm:inline text-sm font-medium">
+                    Quick Doc
+                </span>
+            </button>
 
-        <Settings
-           size={19}
-         strokeWidth={0.8}
-          />
-           <span className="hidden sm:inline text-sm font-medium">
-                                Settings
-                            </span>
+            {/* Quick Guide Page */}
+            {showQuickGuide && (
+                <div className="fixed inset-0 z-[100] overflow-y-auto bg-white">
+                    <QuickGuide
+                        onBack={() => setShowQuickGuide(false)}
+                    />
+                </div>
+            )}
 
-                        </button>
- <PersonalSetting
+            {/* Settings Button */}
+            <button
+                type="button"
+                onClick={() => setSlider(!slider)}
+                aria-label="Open personal settings"
+                aria-expanded={slider}
+                title="Personal Settings"
+                className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl border border-gray-500 bg-white text-gray-700 hover:bg-gray-50 cursor-pointer"
+            >
+                <UserCog />
+                <span className="hidden sm:inline text-sm font-medium">
+                    Settings
+                </span>
+            </button>
+
+            {/* Settings Sidebar */}
+            <PersonalSetting
                 className={slider ? "sidebar-slider" : "sidebar-hidden"}
                 closeSidebar={() => setSlider(false)}
             />
 
-    </div>
-  )
+        </div>
+    );
 }
